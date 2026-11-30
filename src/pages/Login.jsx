@@ -28,7 +28,8 @@ export default function Login() {
         </div>
       </aside>
       <form className="carte-login" onSubmit={go}>
-        <img className="logo-login" src="/logo-angy-qualite.png" alt="Angy Qualité" />
+        <img className="logo-login" src="/icone-angy-qualite.png" alt="Angy Qualité" />
+        <p className="nom-login">Angy <b>Qualité</b></p>
         <p className="sous-logo">Qualité · Hygiène · Sécurité · Environnement</p>
         <p className="muted">Espace du cabinet et de ses clients.</p>
         <ErrorBox error={err} />
