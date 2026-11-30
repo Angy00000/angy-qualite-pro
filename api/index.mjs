@@ -478,7 +478,7 @@ route("PUT", "/portail/actions/:id", async (ctx) => {
 });
 
 // ── Santé ──
-route("GET", "/", async () => ({ ok: true, service: "angy-qualite-pro api" }), { public: true });
+route("GET", "/", async () => { const r = await one("select count(*) as n from aq.modeles"); return { ok: true, service: "angy-qualite-pro api", base: true, modeles: r.n }; }, { public: true });
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Routes accessibles tant que le mot de passe provisoire n'a pas été changé.
