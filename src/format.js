@@ -1,0 +1,23 @@
+export const fcfa = (n) => `${Math.round(Number(n) || 0).toLocaleString("fr-FR").replace(/ | /g, " ")} F`;
+export const nombre = (n) => Math.round(Number(n) || 0).toLocaleString("fr-FR").replace(/ | /g, " ");
+export const date = (d) => (d ? String(d).slice(0, 10).split("-").reverse().join("/") : "—");
+export const dateLongue = (d) => (d ? new Date(String(d).slice(0, 10) + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "");
+export const aujourdhui = () => new Date().toISOString().slice(0, 10);
+export const enRetard = (d) => d && String(d).slice(0, 10) < aujourdhui();
+export const totalLignes = (lignes, remise = 0) => Math.max(0, (lignes || []).reduce((t, l) => t + Math.round((Number(l.qte) || 0) * (Number(l.pu) || 0)), 0) - (Number(remise) || 0));
+
+export const STATUTS_CLIENT = { prospect: ["Prospect", "gris"], actif: ["Client actif", "vert"], termine: ["Terminé", "bleu"] };
+export const TYPES_MISSION = { diagnostic: "Diagnostic", certification: "Certification", accompagnement: "Accompagnement", formation: "Formation", audit: "Audit" };
+export const STATUTS_MISSION = { a_venir: ["À venir", "gris"], en_cours: ["En cours", "bleu"], terminee: ["Terminée", "vert"], annulee: ["Annulée", "rouge"] };
+export const REFERENTIELS = ["ISO 9001", "HACCP", "ISO 22000", "ISO 45001", "ISO 14001", "5S", "Autre"];
+export const STATUTS_ETAPE = { a_faire: ["À faire", "gris"], en_cours: ["En cours", "bleu"], fait: ["Fait", "vert"] };
+export const CATEGORIES_DOC = { manuel: "Manuel", politique: "Politique", procedure: "Procédure", plan: "Plan / analyse", formulaire: "Formulaire", enregistrement: "Enregistrement", formation: "Formation", autre: "Autre" };
+export const STATUTS_DOC = { brouillon: ["Brouillon", "gris"], a_valider: ["À valider", "orange"], valide: ["Validé", "vert"] };
+export const TYPES_AUDIT = { diagnostic: "Diagnostic", interne: "Audit interne", blanc: "Audit à blanc", fournisseur: "Audit fournisseur", suivi: "Visite de suivi" };
+export const TYPES_CONSTAT = { nc: ["Non-conformité", "rouge"], obs: ["Observation", "orange"], pf: ["Point fort", "vert"], c: ["Conforme", "vert"], na: ["Non applicable", "gris"] };
+export const TYPES_ACTION = { corrective: "Corrective", preventive: "Préventive", amelioration: "Amélioration" };
+export const STATUTS_ACTION = { a_faire: ["À faire", "gris"], en_cours: ["En cours", "bleu"], realisee: ["Réalisée", "orange"], verifiee: ["Vérifiée", "vert"] };
+export const STATUTS_DEVIS = { brouillon: ["Brouillon", "gris"], envoye: ["Envoyé", "bleu"], accepte: ["Accepté", "vert"], refuse: ["Refusé", "rouge"] };
+export const STATUTS_FORMATION = { prevue: ["Prévue", "bleu"], realisee: ["Réalisée", "vert"], annulee: ["Annulée", "rouge"] };
+export const MODES_PAIEMENT = { especes: "Espèces", wave: "Wave", orange_money: "Orange Money", virement: "Virement", cheque: "Chèque" };
+export const ROLES = { admin: "Administrateur", consultant: "Consultant", client: "Client" };
