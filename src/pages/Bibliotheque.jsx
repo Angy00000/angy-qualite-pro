@@ -3,12 +3,15 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../api";
 import { useApi, Spinner, ErrorBox, Empty, Modal, Select, Input, Field, Markdown, useToast } from "../ui";
 import { CATEGORIES_DOC, REFERENTIELS, date } from "../format";
+import { useSession } from "../session";
 
 const sansAccent = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 export const AIDE_VARIABLES = "Variables remplacées à la copie : {{entreprise}} {{ville}} {{adresse}} {{secteur}} {{responsable}} {{fonction}} {{telephone}} {{effectif}} {{date}} {{annee}} {{cabinet}}. Mise en forme : # Titre, ## Sous-titre, - liste, **gras**, tableaux | a | b |.";
 
 export default function Bibliotheque() {
-  const { data, loading, error } = useApi("/t/modeles");
+  const { data, loading, error, reload } = useApi("/t/modeles");
+  const s = useSession();
+  const toast = useToast();
   const [ref, setRef] = useState("");
   const [q, setQ] = useState("");
   const nav = useNavigate();
@@ -22,7 +25,8 @@ export default function Bibliotheque() {
   return (
     <>
       <div className="entete-page"><div><h1>Bibliothèque</h1><p className="muted">Vos modèles : manuels, procédures, formulaires, plans HACCP… À copier pour chaque client puis adapter.</p></div>
-        <button className="btn primaire" onClick={nouveau}>+ Modèle</button></div>
+        <div className="actions-entete">{s.admin && <button className="btn" onClick={async () => { const r = await api.post("/kits-depart"); toast(r.modeles ? `${r.modeles} modèle${r.modeles > 1 ? "s" : ""} ajouté${r.modeles > 1 ? "s" : ""}` : "Tous les modèles de départ sont déjà là"); reload(); }}>Ajouter les kits de départ manquants</button>}
+          <button className="btn primaire" onClick={nouveau}>+ Modèle</button></div></div>
       <div className="filtres"><Input placeholder="Rechercher dans les modèles…" value={q} onChange={(e) => setQ(e.target.value)} /><Select options={REFERENTIELS} vide="Tous les référentiels" value={ref} onChange={(e) => setRef(e.target.value)} /></div>
       {loading ? <Spinner /> : error ? <ErrorBox error={error} /> : !groupes.length ? <Empty titre="Aucun modèle" /> : groupes.map(([g, l]) => (
         <section key={g} className="carte"><h2>{g} <span className="muted petit">({l.length})</span></h2>

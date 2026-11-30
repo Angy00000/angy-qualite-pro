@@ -4,6 +4,7 @@
 // ═══════════════════════════════════════════════════════════════════════════
 import crypto from "node:crypto";
 import { ETAPES_TYPES } from "../lib/etapes.mjs";
+import { MODELES, OFFRES } from "../db/modeles.mjs";
 
 // ── SQL ────────────────────────────────────────────────────────────────────
 const CONN = process.env.DATABASE_URL;
@@ -105,6 +106,7 @@ route("POST", "/auth/login", async ({ body, ip }) => {
     fail(401, "E-mail ou mot de passe incorrect.");
   }
   await q("delete from aq.echecs where email=$1", [email]);
+  if (u.role === "admin") await installerKits(false).catch(() => {});
   return { token: await makeToken(u), user: u };
 }, { public: true });
 
@@ -309,6 +311,20 @@ route("POST", "/devis/:id/facturer", async (ctx) => {
   await q("update aq.devis set statut='accepte' where id=$1", [d.id]);
   return f;
 });
+
+// ── Kits de départ (bibliothèque et offres) : n'ajoute que ce qui manque ──
+const installerKits = async (forcer) => {
+  if (!forcer) { const { n } = await one("select count(*) as n from aq.modeles"); if (n > 0) return { modeles: 0, offres: 0 }; }
+  const codes = new Set((await q("select code from aq.modeles where code is not null")).map((r) => r.code));
+  const noms = new Set((await q("select nom from aq.offres")).map((r) => r.nom));
+  const m = MODELES.filter((x) => !codes.has(x.code)), o = OFFRES.filter((x) => !noms.has(x.nom));
+  if (m.length || o.length) await tx([
+    ...m.map((x) => ["insert into aq.modeles (code, titre, categorie, referentiel, contenu) values ($1,$2,$3,$4,$5)", [x.code, x.titre, x.categorie, x.referentiel, x.contenu]]),
+    ...o.map((x) => ["insert into aq.offres (nom, description, prix, unite, ordre) values ($1,$2,$3,$4,$5)", [x.nom, x.description, x.prix, x.unite, x.ordre]]),
+  ]);
+  return { modeles: m.length, offres: o.length };
+};
+route("POST", "/kits-depart", async (ctx) => { exigeAdmin(ctx); return installerKits(true); });
 
 // ── Tableau de bord ──
 route("GET", "/tableau-de-bord", async (ctx) => {
