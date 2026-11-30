@@ -35,7 +35,7 @@ function Cabinet() {
     <>
       <p className="muted">Ces informations apparaissent sur les documents, rapports, devis, factures et attestations.</p>
       <ErrorBox error={err} />
-      <div className="logo-ligne">{v.logo ? <img src={v.logo} alt="" className="logo-apercu" /> : <span className="logo grand">AQ</span>}
+      <div className="logo-ligne"><img src={v.logo || "/icone-angy-qualite.png"} alt="" className="logo-apercu" />
         {!dis && <><label className="btn">Choisir un logo<input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setV({ ...v, logo: await reduireImage(f) }); }} /></label>{v.logo && <button className="btn lien" onClick={() => setV({ ...v, logo: "" })}>Retirer</button>}</>}</div>
       <div className="grille-form">
         <Field label="Nom du cabinet"><Input disabled={dis} value={v.nom} onChange={set("nom")} /></Field>

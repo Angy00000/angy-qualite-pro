@@ -18,7 +18,8 @@ export default function Login() {
   return (
     <div className="ecran-login">
       <form className="carte-login" onSubmit={go}>
-        <div className="marque grande"><span className="logo">AQ</span><div><b>Angy Qualité Pro</b><small>Qualité · Hygiène · Sécurité · Environnement</small></div></div>
+        <img className="logo-login" src="/logo-angy-qualite.png" alt="Angy Qualité" />
+        <p className="sous-logo">Qualité · Hygiène · Sécurité · Environnement</p>
         <p className="muted">Espace du cabinet et de ses clients.</p>
         <ErrorBox error={err} />
         <Field label="E-mail"><Input type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus /></Field>

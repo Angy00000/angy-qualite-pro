@@ -8,7 +8,7 @@ export function Feuille({ titre, sousTitre, reference, client, children, pied })
     <article className="feuille">
       <header className="f-tete">
         <div className="f-cab">
-          {c?.logo ? <img src={c.logo} alt="" /> : <div className="f-logo">AQ</div>}
+          <img src={c?.logo || "/icone-angy-qualite.png"} alt="" />
           <div><b>{c?.nom}</b><span>{c?.slogan}</span><span>{[c?.adresse, c?.telephone, c?.email].filter(Boolean).join(" · ")}</span></div>
         </div>
         <div className="f-titre"><h1>{titre}</h1>{sousTitre && <span>{sousTitre}</span>}{reference && <span className="f-ref">{reference}</span>}</div>

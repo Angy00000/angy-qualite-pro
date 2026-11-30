@@ -37,7 +37,7 @@ function Cadre({ children, menu }) {
   return (
     <div className="appli">
       <aside className={`menu${ouvert ? " ouvert" : ""}`}>
-        <div className="marque">{s.cabinet?.logo ? <img src={s.cabinet.logo} alt="" /> : <span className="logo">AQ</span>}<div><b>{s.cabinet?.nom || "Angy Qualité"}</b><small>{s.user.role === "client" ? "Espace client" : "Espace cabinet"}</small></div></div>
+        <div className="marque"><img src={s.cabinet?.logo || "/icone-angy-qualite.png"} alt="" /><div><b>{s.cabinet?.nom || "Angy Qualité"}</b><small>{s.user.role === "client" ? "Espace client" : "Espace cabinet"}</small></div></div>
         {menu && <nav>{menu.map(([to, l, i]) => <NavLink key={to} to={to} end={to === "/"}><span className="ico">{i}</span>{l}</NavLink>)}</nav>}
         <div className="moi"><b>{s.user.nom}</b><small>{s.user.client_nom || (s.user.role === "admin" ? "Administrateur" : "Consultant")}</small><button className="btn petit" onClick={s.deconnecter}>Se déconnecter</button></div>
       </aside>

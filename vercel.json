@@ -2,7 +2,7 @@
   "buildCommand": "npm run build",
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api?__p=:path*" },
-    { "source": "/((?!api/|assets/|favicon).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|assets/|.*\\.[a-z0-9]+$).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
