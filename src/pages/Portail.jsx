@@ -4,6 +4,7 @@ import { api } from "../api";
 import { useApi, Spinner, ErrorBox, Empty, Badge, Barre, Markdown, Modal, Select, Textarea, Field, useToast } from "../ui";
 import { useSession } from "../session";
 import { Feuille, BoutonImprimer } from "../feuille";
+import Fonds from "../Fonds";
 import { TYPES_MISSION, STATUTS_MISSION, STATUTS_ETAPE, CATEGORIES_DOC, TYPES_AUDIT, TYPES_CONSTAT, STATUTS_ACTION, STATUTS_FORMATION, date, dateLongue, fcfa, nombre, enRetard, totalLignes } from "../format";
 
 export default function Portail() {
@@ -16,8 +17,15 @@ export default function Portail() {
   const ouvertes = d.actions.filter((a) => a.statut === "a_faire" || a.statut === "en_cours");
   return (
     <>
-      <div className="entete-page"><div><h1>{d.client.nom}</h1><p className="muted">Bienvenue {s.user.nom}. Suivez ici votre projet avec {s.cabinet?.nom}.</p></div>
-        <div className="actions-entete">{s.cabinet?.telephone && <a className="btn wa" href={`https://wa.me/${String(s.cabinet.telephone).replace(/\D/g, "")}`} target="_blank" rel="noopener">Écrire à votre consultant</a>}<Link className="btn" to="/mot-de-passe">Mon mot de passe</Link></div></div>
+      <section className="banniere">
+        <Fonds />
+        <div className="banniere-contenu">
+          <span className="sur-titre">Votre espace qualité · {s.cabinet?.nom}</span>
+          <h1>{d.client.nom}</h1>
+          <p>Bienvenue {s.user.nom}. Suivez ici l'avancement de votre projet, vos documents et votre plan d'action.</p>
+          <div className="actions-entete">{s.cabinet?.telephone && <a className="btn wa" href={`https://wa.me/${String(s.cabinet.telephone).replace(/\D/g, "")}`} target="_blank" rel="noopener">Écrire à votre consultant</a>}<Link className="btn clair" to="/mot-de-passe">Mon mot de passe</Link></div>
+        </div>
+      </section>
       {d.missions.map((m) => { const faites = m.etapes.filter((e) => e.statut === "fait").length; return (
         <section key={m.id} className="carte">
           <div className="entete-carte"><h2>{m.titre}</h2><Badge v={m.statut} map={STATUTS_MISSION} /></div>

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useApi, Spinner, ErrorBox, Empty } from "../ui";
 import { useSession } from "../session";
 import { date, enRetard, fcfa } from "../format";
+import Fonds from "../Fonds";
 
 export default function Tableau() {
   const s = useSession();
@@ -10,8 +11,15 @@ export default function Tableau() {
   if (error) return <ErrorBox error={error} />;
   return (
     <>
-      <div className="entete-page"><div><h1>Bonjour {s.user.nom.split(" ")[0]}</h1><p className="muted">Votre activité de conseil en un coup d'œil.</p></div>
-        <div className="actions-entete"><Link className="btn primaire" to="/clients?nouveau=1">+ Nouveau client</Link><Link className="btn" to="/missions?nouvelle=1">+ Mission</Link></div></div>
+      <section className="banniere">
+        <Fonds />
+        <div className="banniere-contenu">
+          <span className="sur-titre">{s.cabinet?.nom || "Angy Qualité"} · {new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span>
+          <h1>Bonjour {s.user.nom.split(" ")[0]}</h1>
+          <p>{d.missions.en_cours} mission{d.missions.en_cours > 1 ? "s" : ""} en cours · {d.actions.ouvertes} action{d.actions.ouvertes > 1 ? "s" : ""} à suivre · {fcfa(d.reste_a_encaisser)} à encaisser</p>
+          <div className="actions-entete"><Link className="btn primaire" to="/clients?nouveau=1">+ Nouveau client</Link><Link className="btn clair" to="/missions?nouvelle=1">+ Mission</Link><Link className="btn clair" to="/audits">+ Diagnostic</Link></div>
+        </div>
+      </section>
       <div className="tuiles">
         <Link to="/clients" className="tuile"><span>Clients actifs</span><b>{d.clients.actifs}</b><small>{d.clients.prospects} prospect{d.clients.prospects > 1 ? "s" : ""}</small></Link>
         <Link to="/missions" className="tuile"><span>Missions en cours</span><b>{d.missions.en_cours}</b><small>{d.missions.a_venir} à venir</small></Link>

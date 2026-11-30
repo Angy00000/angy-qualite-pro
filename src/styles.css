@@ -242,3 +242,40 @@ a.tuile:hover { border-color: var(--vert); text-decoration: none; }
 
 .logo-login { width: 100%; max-width: 300px; margin: 0 auto 2px; display: block; }
 .sous-logo { text-align: center; color: var(--gris); font-size: 12.5px; letter-spacing: .5px; margin: 0 0 8px; }
+
+/* Images de fond (fondu enchaîné, voile sombre) */
+.fonds { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.fond { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transform: scale(1.06); transition: opacity 1.6s ease, transform 8s ease; }
+.fond.on { opacity: 1; transform: scale(1); }
+.fonds-voile { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(4,16,30,.92) 0%, rgba(6,30,24,.78) 45%, rgba(6,30,24,.25) 100%); }
+@media (prefers-reduced-motion: reduce) { .fond { transition: none; transform: none; } }
+.sur-titre { font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; color: #86efac; }
+
+/* Connexion en deux parties */
+.ecran-login.partage { display: grid; grid-template-columns: 1.15fr 1fr; padding: 0; background: #f4f6f9; place-items: stretch; align-items: stretch; }
+.login-cote { position: relative; overflow: hidden; background: var(--nuit); color: #fff; display: flex; align-items: flex-end; padding: 48px; min-height: 100vh; }
+.login-cote .fonds-voile { background: linear-gradient(0deg, rgba(4,16,30,.92) 0%, rgba(4,16,30,.35) 55%, rgba(4,16,30,.15) 100%); }
+.login-message { position: relative; z-index: 1; max-width: 480px; }
+.login-message h1 { font-size: 44px; line-height: 1.05; margin: 10px 0 14px; color: #fff; display: block; }
+.login-message p { color: rgba(255,255,255,.82); font-size: 16px; margin: 0 0 16px; }
+.login-message ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.login-message li { border: 1px solid rgba(134,239,172,.45); color: #bbf7d0; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; backdrop-filter: blur(4px); background: rgba(22,163,74,.12); }
+.ecran-login.partage .carte-login { margin: auto; align-self: center; justify-self: center; box-shadow: var(--ombre); }
+
+/* Bannière (tableau de bord, espace client) */
+.banniere { position: relative; overflow: hidden; border-radius: 18px; background: var(--nuit); color: #fff; margin-bottom: 18px; min-height: 190px; display: flex; align-items: center; box-shadow: 0 10px 30px rgba(11,27,51,.18); }
+.banniere-contenu { position: relative; z-index: 1; padding: 28px 30px; max-width: 640px; }
+.banniere h1 { color: #fff; font-size: 30px; margin: 6px 0 6px; }
+.banniere p { color: rgba(255,255,255,.82); margin: 0 0 16px; }
+.btn.clair { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.3); backdrop-filter: blur(4px); }
+.btn.clair:hover { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); }
+@media (max-width: 960px) {
+  .ecran-login.partage { grid-template-columns: 1fr; }
+  .login-cote { min-height: 0; padding: 30px 22px 56px; align-items: flex-start; }
+  .login-message h1 { font-size: 30px; margin: 6px 0 8px; } .login-message p { font-size: 14px; margin-bottom: 12px; }
+  .login-message li { font-size: 12px; padding: 4px 10px; }
+  .login-cote .fonds-voile { background: linear-gradient(180deg, rgba(4,16,30,.88) 0%, rgba(4,16,30,.7) 100%); }
+  .ecran-login.partage .carte-login { margin: -30px 14px 24px; position: relative; z-index: 2; width: auto; justify-self: stretch; }
+  .banniere-contenu { padding: 22px 20px; } .banniere h1 { font-size: 24px; }
+  .banniere .fonds-voile { background: linear-gradient(180deg, rgba(4,16,30,.9) 0%, rgba(6,30,24,.82) 100%); }
+}
