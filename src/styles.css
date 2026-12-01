@@ -338,3 +338,71 @@ a.tuile:hover { border-color: var(--vert); text-decoration: none; }
 .marque .nom-marque { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .marque .nom-marque .angy { color: #fff; font-size: 15px; gap: .22em; }
 .marque .nom-marque .angy-suite { color: #86efac; }
+
+/* Accueil public : vitrine qui attire + connexion (remplace qualite.html) */
+html { scroll-behavior: smooth; }
+.accueil-public { position: relative; min-height: 100vh; color: #fff; background: #070a14; }
+.accueil-public > .vitrine-fonds { position: fixed; }
+.accueil-public .ecran-login.vitrine { background: transparent; overflow: visible; }
+.accueil-public section { scroll-margin-top: 70px; }
+.ap-nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(16px, 4vw, 48px); background: rgba(7,10,20,.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.1); }
+.ap-marque { display: flex; align-items: center; gap: 10px; text-decoration: none !important; }
+.ap-marque img { width: 38px; height: 38px; background: #fff; border-radius: 10px; padding: 3px; object-fit: contain; }
+.ap-marque .nom-login { color: #fff; font-size: 20px; } .ap-marque .nom-login b { color: #86efac; }
+.ap-liens { display: flex; align-items: center; gap: 18px; font-weight: 600; font-size: 14.5px; }
+.ap-liens a:not(.btn) { color: rgba(255,255,255,.8); } .ap-liens a:not(.btn):hover { color: #fff; text-decoration: none; }
+.accueil-public .btn.clair { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); color: #fff; }
+.accueil-public .btn.clair:hover { background: rgba(255,255,255,.18); }
+.accueil-public .carte-login .btn.clair { background: #fff; color: var(--encre); border-color: var(--trait); }
+.btn.grand { padding: 13px 22px; font-size: 15.5px; border-radius: 999px; }
+.ap-hero { min-height: calc(100vh - 60px) !important; }
+.ap-hero .login-cote { min-height: 0; align-items: center; }
+.ap-hero .login-message { max-width: 560px; }
+.ap-hero .login-message h1 { font-size: clamp(34px, 4.6vw, 54px); }
+.ap-hero .login-message h1 em { font-style: normal; color: #86efac; }
+.ap-cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 18px; }
+.ap-cta .btn.wa { box-shadow: 0 10px 28px rgba(37,211,102,.35); }
+.centre-cta { justify-content: center; }
+.ap-connexion { position: relative; z-index: 5; display: grid; place-items: center; padding: 32px 24px; }
+.ap-bloc { position: relative; z-index: 5; padding: 84px clamp(16px, 4vw, 48px); background: linear-gradient(180deg, rgba(7,10,20,.6) 0px, rgba(7,10,20,.86) 140px, rgba(7,10,20,.86) calc(100% - 140px), rgba(7,10,20,.6) 100%); }
+.ap-bloc + .ap-bloc { margin-top: 18vh; }
+.ap-in { max-width: 1120px; margin: 0 auto; }
+.ap-bloc h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; margin: 8px 0 12px; color: #fff; letter-spacing: -.5px; }
+.ap-intro { color: rgba(255,255,255,.75); max-width: 680px; font-size: 16.5px; margin: 0 0 30px; }
+.ap-grille { display: grid; gap: 16px; } .ap-grille.trois { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ap-grille.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ap-carte { border: 1px solid rgba(255,255,255,.13); background: rgba(255,255,255,.06); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.ap-carte h3 { margin: 0; font-size: 21px; color: #fff; display: flex; align-items: center; gap: 10px; }
+.ap-carte p { margin: 0; color: rgba(255,255,255,.72); }
+.ap-carte.chiffre strong { font-size: 46px; line-height: 1; color: #4ade80; font-weight: 800; letter-spacing: -1px; }
+.ap-carte.offre .duree { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: #bef264; }
+.ap-carte.offre ul { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.ap-carte.offre li { padding-left: 24px; position: relative; font-size: 14.5px; color: rgba(255,255,255,.9); }
+.ap-carte.offre li::before { content: "✓"; position: absolute; left: 0; color: #4ade80; font-weight: 800; }
+.ap-carte.offre .btn { align-self: flex-start; }
+.ap-carte.phare { border-color: rgba(74,222,128,.6); background: linear-gradient(160deg, rgba(22,163,74,.22), rgba(255,255,255,.05)); box-shadow: 0 24px 60px -30px rgba(34,197,94,.7); }
+.ap-source { margin-top: 16px; font-size: 12.5px; color: rgba(255,255,255,.5); } .ap-source a { color: rgba(255,255,255,.7); text-decoration: underline; }
+.ap-etape { border-left: 3px solid #22c55e; padding: 8px 0 8px 18px; background: rgba(7,10,20,.35); border-radius: 0 14px 14px 0; }
+.ap-etape small { color: #bef264; font-weight: 800; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+.ap-etape h3 { margin: 4px 0; font-size: 18px; color: #fff; } .ap-etape p { margin: 0; color: rgba(255,255,255,.72); font-size: 14.5px; }
+.ap-bande { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding: 28px; border-radius: 22px; background: linear-gradient(120deg, rgba(15,61,36,.92), rgba(20,83,45,.92)); }
+.ap-bande b { display: block; font-size: 17px; margin-bottom: 4px; } .ap-bande span { color: rgba(255,255,255,.8); font-size: 14.5px; }
+.ap-puces { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; } .ap-puces span { border: 1px solid rgba(74,222,128,.45); background: rgba(22,163,74,.14); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 600; }
+.ap-carte > .btn { align-self: flex-start; margin-top: auto; }
+.ap-gratuit { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; background: rgba(34,197,94,.18); color: #86efac; border: 1px solid rgba(34,197,94,.45); }
+.ap-fin { text-align: center; } .ap-fin .ap-intro { margin: 0 auto 26px; }
+.ap-coord { margin-top: 20px; color: rgba(255,255,255,.75); } .ap-coord b { color: #fff; }
+.ap-pied { position: relative; z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 24px clamp(16px, 4vw, 48px); background: #070a14; color: rgba(255,255,255,.55); font-size: 13.5px; border-top: 1px solid rgba(255,255,255,.08); }
+.ap-pied a { color: #86efac; font-weight: 600; }
+.ap-wa-flottant { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #25d366; color: #fff !important; font-weight: 800; padding: 12px 18px; border-radius: 999px; box-shadow: 0 12px 30px rgba(0,0,0,.4); text-decoration: none !important; animation: apPouls 2.4s infinite; }
+@keyframes apPouls { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+@media (max-width: 960px) {
+  .ap-liens a:not(.btn) { display: none; }
+  .ap-marque .nom-login { font-size: 17px; }
+  .ap-hero .login-cote { padding: 34px 20px 8px; }
+  .ap-connexion { padding: 8px 14px 40px; }
+  .ap-connexion .carte-login { margin: 0 !important; width: 100%; }
+  .ap-grille.trois, .ap-grille.deux, .ap-bande { grid-template-columns: 1fr; }
+  .ap-bloc { padding: 60px 18px; } .ap-bloc + .ap-bloc { margin-top: 10vh; }
+}
+@media (prefers-reduced-motion: reduce) { .ap-wa-flottant { animation: none; } html { scroll-behavior: auto; } }
+.ap-pied { padding-bottom: 80px; }
