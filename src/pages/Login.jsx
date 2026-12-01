@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useSession } from "../session";
-import { ErrorBox, Field, Input, useToast } from "../ui";
+import { ErrorBox, Field, Input, useToast, Angy } from "../ui";
 import { VitrineFonds } from "../Fonds";
 
 export default function Login() {
@@ -29,7 +29,7 @@ export default function Login() {
       </aside>
       <form className="carte-login" onSubmit={go}>
         <img className="logo-login" src="/icone-angy-qualite.png" alt="Angy Qualité" />
-        <p className="nom-login">Angy <b>Qualité</b></p>
+        <p className="nom-login"><Angy /> <b>Qualité</b></p>
         <p className="sous-logo">Qualité · Hygiène · Sécurité · Environnement</p>
         <p className="muted">Espace du cabinet et de ses clients.</p>
         <ErrorBox error={err} />
