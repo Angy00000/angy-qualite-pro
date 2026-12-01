@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { api } from "../api";
 import { useSession } from "../session";
 import { ErrorBox, Field, Input, useToast } from "../ui";
-import Fonds from "../Fonds";
+import { VitrineFonds } from "../Fonds";
 
 export default function Login() {
   const s = useSession();
@@ -17,9 +17,9 @@ export default function Login() {
     setBusy(false);
   };
   return (
-    <div className="ecran-login partage">
+    <div className="ecran-login partage vitrine">
+      <VitrineFonds />
       <aside className="login-cote">
-        <Fonds />
         <div className="login-message">
           <span className="sur-titre">Angy Qualité</span>
           <h1>La qualité,<br />pas à pas.</h1>

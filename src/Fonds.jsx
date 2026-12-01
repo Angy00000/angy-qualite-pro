@@ -53,3 +53,27 @@ export function FondDefilant({ images = FONDS }) {
     </div>
   );
 }
+
+// Vitrine plein écran (page de connexion) : toutes les photos, transition comme Angy Tech —
+// la photo suivante s'ouvre en cercle depuis le centre avec un anneau lumineux, zoom lent et reflet.
+export function VitrineFonds({ images = FONDS, duree = 5500 }) {
+  const [cur, setCur] = useState(0);
+  const [prev, setPrev] = useState(null);
+  useEffect(() => {
+    if (images.length < 2 || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const t = setInterval(() => setCur((c) => { setPrev(c); return (c + 1) % images.length; }), duree);
+    return () => clearInterval(t);
+  }, [images.length, duree]);
+  return (
+    <div className="vitrine-fonds" aria-hidden="true">
+      {images.map((src, k) => (
+        <div key={k === cur ? `${src}-${cur}-${prev}` : src} className={`vf${k === cur ? " cur" : ""}${k === prev ? " prev" : ""}${k === cur && prev !== null ? " entre" : ""}`}>
+          <div className="vf-img" style={{ backgroundImage: `url(${src})` }} />
+          <div className="vf-reflet" />
+        </div>
+      ))}
+      {prev !== null && <div key={`anneau-${cur}-${prev}`} className="vf-anneau" />}
+      <div className="vf-voile" />
+    </div>
+  );
+}
