@@ -15,6 +15,7 @@ import Ventes, { PiecePage } from "./pages/Ventes";
 import Offres from "./pages/Offres";
 import Parametres from "./pages/Parametres";
 import Portail, { PortailDocument, PortailAudit, PortailFacture, PortailFormation } from "./pages/Portail";
+import { FondDefilant } from "./Fonds";
 
 const MENU = [
   ["/", "Tableau de bord", "◧"],
@@ -42,6 +43,7 @@ function Cadre({ children, menu }) {
         <div className="moi"><b>{s.user.nom}</b><small>{s.user.client_nom || (s.user.role === "admin" ? "Administrateur" : "Consultant")}</small><button className="btn petit" onClick={s.deconnecter}>Se déconnecter</button></div>
       </aside>
       <div className="contenu">
+        <FondDefilant />
         <header className="barre-haut"><button className="btn-icone burger" onClick={() => setOuvert(!ouvert)} aria-label="Menu">☰</button><b>{s.cabinet?.nom}</b></header>
         <main className="page">{children}</main>
       </div>
