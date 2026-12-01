@@ -285,3 +285,56 @@ a.tuile:hover { border-color: var(--vert); text-decoration: none; }
   .banniere .fonds { left: 0; }
   .banniere .fonds-voile { background: linear-gradient(180deg, rgba(11,27,51,.88) 0%, rgba(11,27,51,.8) 100%); }
 }
+
+/* Fond qui change pendant le défilement (comme Angy Tech) */
+.fond-defilant { position: fixed; top: 0; right: 0; bottom: 0; left: 250px; z-index: 0; pointer-events: none; overflow: hidden; background: #070a14; }
+.fond-defilant .fs { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #fff; opacity: 0; transform: scale(1.06); transition: opacity 1s ease, transform 6s ease; }
+.fond-defilant .fs.on { opacity: 1; transform: scale(1); }
+.fond-defilant::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 40%, rgba(7,10,20,.12) 0%, rgba(7,10,20,.4) 60%, rgba(7,10,20,.7) 100%); }
+.contenu { position: relative; }
+.contenu > .page { position: relative; z-index: 1; }
+.page .carte, .page .tuile { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 18px 40px -22px rgba(0,0,0,.7); }
+.page .tuile.alerte { background: rgba(255,247,247,.96); }
+.page > .entete-page h1, .page > .entete-page h2, .page > .entete-page b { color: #fff; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.page > .entete-page .muted, .page > .entete-page small { color: rgba(255,255,255,.78); }
+.page > .fil { color: rgba(255,255,255,.75); } .page > .fil a { color: #86efac; }
+.page > .onglets { border-bottom-color: rgba(255,255,255,.2); } .page > .onglets button { color: rgba(255,255,255,.75); } .page > .onglets button.actif { color: #86efac; border-bottom-color: #86efac; }
+.page > .onglets .n { background: rgba(255,255,255,.14); color: #fff; }
+.page > .vide { color: rgba(255,255,255,.8); } .page > .vide b { color: #fff; }
+.page > .spinner { border-color: rgba(255,255,255,.25); border-top-color: #86efac; }
+@media (max-width: 960px) { .fond-defilant { left: 0; } }
+@media (prefers-reduced-motion: reduce) { .fond-defilant .fs { transition: opacity .3s; transform: none; } }
+@media print { .fond-defilant { display: none; } .page .carte, .page .tuile { background: #fff; box-shadow: none; } .page > .entete-page h1, .page > .entete-page .muted { color: #000; } }
+
+/* Page de connexion : vitrine plein écran, transition comme Angy Tech */
+.vitrine-fonds { position: absolute; inset: 0; overflow: hidden; z-index: 0; background: #070a14; }
+.vitrine-fonds .vf { position: absolute; inset: 0; visibility: hidden; }
+.vitrine-fonds .vf.cur, .vitrine-fonds .vf.prev { visibility: visible; }
+.vitrine-fonds .vf.prev { z-index: 1; } .vitrine-fonds .vf.cur { z-index: 2; }
+.vitrine-fonds .vf-img { position: absolute; inset: 0; background-size: cover; background-position: center; background-color: #fff; }
+.vitrine-fonds .vf.cur .vf-img { animation: vfZoom 7s ease-out forwards; }
+.vitrine-fonds .vf.entre { animation: vfOuvre 1.4s cubic-bezier(.65,0,.35,1) both; }
+@keyframes vfOuvre { from { clip-path: circle(0% at 50% 50%); } to { clip-path: circle(75% at 50% 50%); } }
+@keyframes vfZoom { from { transform: scale(1.02) rotate(-.6deg); } to { transform: scale(1.12) rotate(.6deg); } }
+.vitrine-fonds .vf-reflet { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 48%, transparent 60%); transform: translateX(-120%); mix-blend-mode: overlay; }
+.vitrine-fonds .vf.cur .vf-reflet { animation: vfReflet 1.8s 1s ease-in-out forwards; }
+@keyframes vfReflet { to { transform: translateX(120%); } }
+.vitrine-fonds .vf-anneau { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; border-radius: 50%; border: 2px solid #86efac; box-shadow: 0 0 34px rgba(34,197,94,.95), inset 0 0 34px rgba(21,128,61,.95); z-index: 3; pointer-events: none; animation: vfAnneau 1.4s cubic-bezier(.65,0,.35,1) forwards; }
+@keyframes vfAnneau { 0% { transform: translate(-50%,-50%) scale(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
+.vitrine-fonds .vf-voile { position: absolute; inset: 0; z-index: 4; background: linear-gradient(90deg, rgba(4,16,30,.55) 0%, rgba(4,16,30,.2) 45%, rgba(4,16,30,.45) 100%), linear-gradient(0deg, rgba(4,16,30,.92) 0%, rgba(4,16,30,.55) 30%, rgba(4,16,30,0) 60%); }
+.ecran-login.vitrine { position: relative; overflow: hidden; background: #070a14; }
+.ecran-login.vitrine .login-cote { background: transparent; z-index: 5; }
+.ecran-login.vitrine .carte-login { position: relative; z-index: 5; background: rgba(255,255,255,.93); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 30px 80px -20px rgba(0,0,0,.75); }
+.ecran-login.vitrine .login-message h1 { text-shadow: 0 4px 24px rgba(0,0,0,.6); }
+@media (max-width: 960px) { .ecran-login.vitrine { min-height: 100vh; } .vitrine-fonds .vf-voile { background: linear-gradient(180deg, rgba(4,16,30,.85) 0%, rgba(4,16,30,.45) 45%, rgba(4,16,30,.85) 100%); } }
+@media (prefers-reduced-motion: reduce) { .vitrine-fonds .vf, .vitrine-fonds .vf-img, .vitrine-fonds .vf-reflet, .vitrine-fonds .vf-anneau { animation: none !important; } }
+.vitrine-fonds .vf.prev .vf-img { transform: scale(1.12) rotate(.6deg); }
+
+/* « ANGY » comme dans le logo : lettres dans des cercles */
+.angy { display: inline-flex; gap: .3em; vertical-align: middle; }
+.angy span { display: inline-grid; place-items: center; box-sizing: border-box; width: 1.7em; height: 1.7em; border: .1em solid currentColor; border-radius: 50%; font-weight: 800; font-size: .7em; line-height: 1; letter-spacing: 0; padding-top: .05em; }
+.nom-login { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--nuit); }
+.nom-login .angy { font-size: 1.05em; }
+.marque .nom-marque { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.marque .nom-marque .angy { color: #fff; font-size: 15px; gap: .22em; }
+.marque .nom-marque .angy-suite { color: #86efac; }

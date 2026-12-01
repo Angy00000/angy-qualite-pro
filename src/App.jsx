@@ -1,7 +1,7 @@
 import { NavLink, Route, Routes, Navigate, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useSession } from "./session";
-import { Spinner } from "./ui";
+import { Spinner, NomMarque } from "./ui";
 import Login, { MotDePasse } from "./pages/Login";
 import Tableau from "./pages/Tableau";
 import Clients, { ClientFiche } from "./pages/Clients";
@@ -15,6 +15,7 @@ import Ventes, { PiecePage } from "./pages/Ventes";
 import Offres from "./pages/Offres";
 import Parametres from "./pages/Parametres";
 import Portail, { PortailDocument, PortailAudit, PortailFacture, PortailFormation } from "./pages/Portail";
+import { FondDefilant } from "./Fonds";
 
 const MENU = [
   ["/", "Tableau de bord", "◧"],
@@ -37,11 +38,12 @@ function Cadre({ children, menu }) {
   return (
     <div className="appli">
       <aside className={`menu${ouvert ? " ouvert" : ""}`}>
-        <div className="marque"><img src={s.cabinet?.logo || "/icone-angy-qualite.png"} alt="" /><div><b>{s.cabinet?.nom || "Angy Qualité"}</b><small>{s.user.role === "client" ? "Espace client" : "Espace cabinet"}</small></div></div>
+        <div className="marque"><img src={s.cabinet?.logo || "/icone-angy-qualite.png"} alt="" /><div><b className="nom-marque"><NomMarque nom={s.cabinet?.nom || "Angy Qualité"} /></b><small>{s.user.role === "client" ? "Espace client" : "Espace cabinet"}</small></div></div>
         {menu && <nav>{menu.map(([to, l, i]) => <NavLink key={to} to={to} end={to === "/"}><span className="ico">{i}</span>{l}</NavLink>)}</nav>}
         <div className="moi"><b>{s.user.nom}</b><small>{s.user.client_nom || (s.user.role === "admin" ? "Administrateur" : "Consultant")}</small><button className="btn petit" onClick={s.deconnecter}>Se déconnecter</button></div>
       </aside>
       <div className="contenu">
+        <FondDefilant />
         <header className="barre-haut"><button className="btn-icone burger" onClick={() => setOuvert(!ouvert)} aria-label="Menu">☰</button><b>{s.cabinet?.nom}</b></header>
         <main className="page">{children}</main>
       </div>

@@ -143,3 +143,14 @@ export function markdownHtml(md) {
   return out.join("");
 }
 export const Markdown = ({ texte }) => <div className="md" dangerouslySetInnerHTML={{ __html: markdownHtml(texte) }} />;
+
+// « ANGY » écrit comme dans le logo : chaque lettre dans un cercle.
+export function Angy({ className = "" }) {
+  return <span className={`angy ${className}`} role="img" aria-label="Angy">{["A", "N", "G", "Y"].map((l) => <span key={l} aria-hidden="true">{l}</span>)}</span>;
+}
+// Nom du cabinet : si le nom commence par « Angy », le mot est écrit comme dans le logo.
+export function NomMarque({ nom }) {
+  const m = /^angy\s+(.*)$/i.exec(String(nom || "").trim());
+  if (!m) return <>{nom}</>;
+  return <><Angy /> <b className="angy-suite">{m[1]}</b></>;
+}
